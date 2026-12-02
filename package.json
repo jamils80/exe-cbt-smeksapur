@@ -1,0 +1,35 @@
+{
+  "name": "cbt-smeksapur",
+  "version": "1.0.0",
+  "description": "Aplikasi Ujian Online CBT SMKN 1 Purwoasri",
+  "main": "main.js",
+  "scripts": {
+    "build": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "id.sch.smkn1purwoasri.cbt.desktop",
+    "productName": "CBT Exam Online Smeksapur",
+    "publish": null,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "icon.ico",
+      "artifactName": "cbt-smeksapur.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "CBT Exam Online Smeksapur"
+    }
+  }
+}
