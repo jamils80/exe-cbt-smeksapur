@@ -24,8 +24,12 @@ function createWindow() {
   win.loadURL('https://jamils80.github.io/cbt-smeksapur/');
 
   // Mencegah pembukaan jendela/tab baru di luar domain ujian
+  // Izinkan navigasi di dalam GitHub Pages maupun seluruh alamat jaringan lokal (http://)
   win.webContents.setWindowOpenHandler(({ url }) => {
-    if (url.startsWith('https://jamils80.github.io/cbt-smeksapur')) {
+    if (
+      url.startsWith('https://jamils80.github.io/cbt-smeksapur') ||
+      url.startsWith('http://')
+    ) {
       win.loadURL(url);
     }
     return { action: 'deny' };
