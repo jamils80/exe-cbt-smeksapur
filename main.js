@@ -7,23 +7,25 @@ function createWindow() {
     height: 800,
     minWidth: 900,
     minHeight: 650,
-    title: 'CBT Exam Online - SMKN 1 Purwoasri',
+    title: 'CBT Exam - SMKN 1 Purwoasri',
     icon: path.join(__dirname, 'icon.ico'),
     autoHideMenuBar: true,
     webPreferences: {
       nodeIntegration: false,
-      contextIsolation: true,
-      devTools: false
+      contextIsolation: true
     }
   });
 
-  // Menghapus menu bar sepenuhnya (Alt tidak memunculkan menu)
   win.removeMenu();
+  win.loadFile(path.join(__dirname, 'switcher.html'));
 
-  // Memuat halaman ujian CBT SMKN 1 Purwoasri
-  win.loadURL('https://jamils80.github.io/cbt-smeksapur/');
+  // Pintasan keyboard F2 untuk kembali ke layar pilih mode Online/Offline kapan saja
+  win.webContents.on('before-input-event', (event, input) => {
+    if (input.key === 'F2' && input.type === 'keyDown') {
+      win.loadFile(path.join(__dirname, 'switcher.html'));
+    }
+  });
 
-  // Mencegah pembukaan jendela/tab baru di luar domain ujian
   // Izinkan navigasi di dalam GitHub Pages maupun seluruh alamat jaringan lokal (http://)
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (
